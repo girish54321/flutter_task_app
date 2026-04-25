@@ -1,0 +1,90 @@
+{
+    "indices": [
+        {
+            "name": "SENSEX",
+            "date": "18TH SEP 8...",
+            "exchange": "BSE",
+            "value": 1225.55,
+            "change": 144.50,
+            "percent_change": 13.3
+        },
+        {
+            "name": "NIFTY BANK",
+            "exchange": "NSE",
+            "value": 54172.85,
+            "change": -14.05,
+            "percent_change": -0.03
+        }
+    ],
+    "watchlists": [
+        {
+            "name": "Watchlist 1",
+            "instruments": [
+                {
+                    "name": "RELIANCE",
+                    "exchange": "NSE",
+                    "type": "EQ",
+                    "price": 1374.00,
+                    "change": -4.50,
+                    "percent_change": -0.33
+                },
+                {
+                    "name": "HDFCBANK",
+                    "exchange": "NSE",
+                    "type": "EQ",
+                    "price": 966.85,
+                    "change": 0.85,
+                    "percent_change": 0.09
+                },
+                {
+                    "name": "ASIANPAINT",
+                    "exchange": "NSE",
+                    "type": "EQ",
+                    "price": 2537.40,
+                    "change": 6.60,
+                    "percent_change": 0.26
+                },
+                {
+                    "name": "NIFTY IT",
+                    "exchange": "IDX",
+                    "type": "Index",
+                    "price": 35187.55,
+                    "change": 877.11,
+                    "percent_change": 2.56
+                },
+                {
+                    "name": "RELIANCE SEP 1880 CE",
+                    "exchange": "NSE",
+                    "type": "Monthly",
+                    "price": 0.00,
+                    "change": 0.00,
+                    "percent_change": 0.00
+                },
+                {
+                    "name": "RELIANCE SEP 1370 PE",
+                    "exchange": "NSE",
+                    "type": "Monthly",
+                    "price": 19.20,
+                    "change": 1.00,
+                    "percent_change": 5.49
+                },
+                {
+                    "name": "MRF",
+                    "exchange": "NSE",
+                    "type": "EQ",
+                    "price": 147625.00,
+                    "change": 550.00,
+                    "percent_change": 0.37
+                },
+                {
+                    "name": "MRF",
+                    "exchange": "BSE",
+                    "type": "EQ",
+                    "price": 147439.45,
+                    "change": 463.80,
+                    "percent_change": 0.32
+                }
+            ]
+        }
+    ]
+}

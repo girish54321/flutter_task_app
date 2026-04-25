@@ -1,17 +1,14 @@
 # flutter_task_app
-
 A new Flutter project.
 
-## Getting Started
+## About
+This app demonstrates the usage of Flutter & flutter_bloc.
 
-This project is a starting point for a Flutter application.
+- The `main_home_screen.dart` file contains the main home screen, which includes the bottom navigation bar and tab layout with an `AppBar`
+- `wish_list_screen.dart` and `sort_by_screen.dart` are the main screens
+- Bloc code is located in the `bloc` folder along with the event classes
+- The `modal` folder contains the data model classes
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
+<video  controls>
+  <source src="./video/1.mov" >
+</video>

@@ -1,14 +1,15 @@
 import 'package:flutter/material.dart';
 
 class ListItemHeader extends StatelessWidget {
+  final String title;
   final Color? textColor;
-  const ListItemHeader({super.key, this.textColor});
+  const ListItemHeader({super.key, this.textColor, required this.title});
 
   @override
   Widget build(BuildContext context) {
     return Text(
       overflow: TextOverflow.ellipsis,
-      "HDFCBANK",
+      title,
       style: TextStyle(
         fontSize: 15,
         fontWeight: FontWeight.w500,
@@ -19,13 +20,11 @@ class ListItemHeader extends StatelessWidget {
 }
 
 class ListSubTitle extends StatelessWidget {
-  const ListSubTitle({super.key});
+  final String title;
+  const ListSubTitle({super.key, required this.title});
 
   @override
   Widget build(BuildContext context) {
-    return Text(
-      "BENES | EQ",
-      style: TextStyle(fontSize: 14, color: Colors.grey),
-    );
+    return Text(title, style: TextStyle(fontSize: 14, color: Colors.grey));
   }
 }

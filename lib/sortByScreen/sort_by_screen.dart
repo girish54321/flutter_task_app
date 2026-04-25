@@ -1,6 +1,9 @@
 import 'dart:ui';
 
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_task_app/bloc/stock_data_bloc.dart';
+import 'package:flutter_task_app/modal/api_data_modal.dart';
 
 class SortByScreen extends StatefulWidget {
   const SortByScreen({super.key});
@@ -10,8 +13,6 @@ class SortByScreen extends StatefulWidget {
 }
 
 class _SortByScreenState extends State<SortByScreen> {
-  final List<int> _items = List<int>.generate(50, (int index) => index);
-
   @override
   Widget build(BuildContext context) {
     final ColorScheme colorScheme = Theme.of(context).colorScheme;
@@ -40,26 +41,36 @@ class _SortByScreenState extends State<SortByScreen> {
 
     return Scaffold(
       appBar: AppBar(title: Text("Edit Watchlist 1")),
-      body: ReorderableListView(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        proxyDecorator: proxyDecorator,
-        children: <Widget>[
-          for (int index = 0; index < _items.length; index += 1)
-            ListTile(
-              key: Key('$index'),
-              leading: Icon(Icons.menu),
-              title: Text("Wowo"),
-              trailing: Icon(Icons.delete),
-            ),
-        ],
-        onReorder: (int oldIndex, int newIndex) {
-          setState(() {
-            if (oldIndex < newIndex) {
-              newIndex -= 1;
-            }
-            final int item = _items.removeAt(oldIndex);
-            _items.insert(newIndex, item);
-          });
+      body: BlocBuilder<StockDataBloc, ApiDataModal>(
+        builder: (context, apiState) {
+          return ReorderableListView(
+            proxyDecorator: proxyDecorator,
+            children: <Widget>[
+              for (
+                int index = 0;
+                index < (apiState.watchlists?[0]?.instruments?.length ?? 0 + 1);
+                index += 1
+              )
+                ListTile(
+                  key: Key('$index'),
+                  leading: Icon(Icons.menu),
+                  title: Text(
+                    apiState.watchlists?[0]?.instruments![index]?.name ?? "",
+                  ),
+                  trailing: Icon(Icons.delete),
+                ),
+            ],
+            onReorder: (int oldIndex, int newIndex) {
+              setState(() {
+                if (oldIndex < newIndex) {
+                  newIndex -= 1;
+                }
+                context.read<StockDataBloc>().add(
+                  OnOrderChanged(oldIndex: oldIndex, newIndex: newIndex),
+                );
+              });
+            },
+          );
         },
       ),
       bottomNavigationBar: Container(

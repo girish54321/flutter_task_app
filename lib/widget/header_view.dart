@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_bloc/flutter_bloc.dart';
+import 'package:flutter_task_app/bloc/stock_data_bloc.dart';
+import 'package:flutter_task_app/modal/api_data_modal.dart';
 
-class HeaderView extends StatefulWidget {
-  const HeaderView({super.key});
+class HeaderView extends StatelessWidget {
+  final String header;
+  final String exchange;
+  final String value;
+  final String change;
+  const HeaderView({
+    super.key,
+    required this.header,
+    required this.exchange,
+    required this.value,
+    required this.change,
+  });
 
-  @override
-  State<HeaderView> createState() => _HeaderViewState();
-}
-
-class _HeaderViewState extends State<HeaderView> {
   @override
   Widget build(BuildContext context) {
     return Expanded(
@@ -19,21 +27,21 @@ class _HeaderViewState extends State<HeaderView> {
               Flexible(
                 child: Text(
                   overflow: TextOverflow.ellipsis,
-                  "Some Bold Text",
+                  header,
                   style: TextStyle(fontSize: 15, fontWeight: FontWeight.w600),
                 ),
               ),
-              Text("BES", style: TextStyle(fontSize: 14)),
+              Text(exchange, style: TextStyle(fontSize: 14)),
             ],
           ),
           SizedBox(height: 12),
           Row(
             children: [
-              Text("123:49", style: TextStyle(fontSize: 15)),
+              Text(value, style: TextStyle(fontSize: 15)),
               SizedBox(width: 8),
               Flexible(
                 child: Text(
-                  "144.50 (12:30)",
+                  change,
                   overflow: TextOverflow.ellipsis,
                   style: TextStyle(
                     fontSize: 14,
